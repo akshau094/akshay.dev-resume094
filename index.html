@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akshay Saitwal | Portal</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-page: #f8fafc; /* Restored light "whity" background */
+            --card-bg: #ffffff;
+            --accent: #2563eb;
+            --accent-light: #eff6ff;
+            --text-main: #1e293b; /* Dark text for light theme */
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .page-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(rgba(37, 99, 235, 0.03) 1px, transparent 1px),
+                linear-gradient(rgba(203, 213, 225, 0.2) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(203, 213, 225, 0.2) 1px, transparent 1px);
+            background-size: 20px 20px, 100px 100px, 100px 100px;
+            z-index: -1;
+        }
+
+        /* Decorative Code Snippets */
+        .page-background::before {
+            content: 'import { portfolio } from "@dev/core";\n\nconst profile = {\n  status: "available",\n  coffee: true,\n  location: "remote"\n};';
+            position: absolute;
+            top: 100px;
+            left: 40px;
+            font-family: 'Fira Code', monospace;
+            font-size: 14px;
+            color: rgba(37, 99, 235, 0.08);
+            white-space: pre;
+            pointer-events: none;
+            line-height: 1.8;
+            transform: rotate(-2deg);
+        }
+
+        .page-background::after {
+            content: 'function initialize() {\n  return Array.from({length: 10})\n    .map((_, i) => i * Math.PI);\n}';
+            position: absolute;
+            top: 150px;
+            right: 60px;
+            font-family: 'Fira Code', monospace;
+            font-size: 14px;
+            color: rgba(37, 99, 235, 0.06);
+            white-space: pre;
+            pointer-events: none;
+            line-height: 1.8;
+            transform: rotate(3deg);
+        }
+
+        /* Terminal and System Stats */
+        .dev-stats-left {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            font-family: 'Fira Code', monospace;
+            font-size: 12px;
+            color: rgba(100, 116, 139, 0.4);
+            pointer-events: none;
+            line-height: 1.6;
+        }
+
+        .dev-stats-right {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            font-family: 'Fira Code', monospace;
+            font-size: 12px;
+            color: rgba(37, 99, 235, 0.15);
+            pointer-events: none;
+            text-align: right;
+            line-height: 1.6;
+            animation: cursorPulse 1.5s infinite step-end;
+        }
+
+        @keyframes cursorPulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Top-Right Tag Info */
+        .page-info-tag {
+            position: fixed;
+            top: 20px;
+            right: 30px;
+            font-family: 'Fira Code', monospace;
+            font-size: 11px;
+            color: rgba(100, 116, 139, 0.4);
+            letter-spacing: 0.1em;
+            pointer-events: none;
+            text-transform: uppercase;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeInDown 0.8s ease-out;
+            position: relative;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+            color: #0f172a;
+            letter-spacing: -0.04em;
+        }
+
+        .subtitle {
+            font-size: 1.25rem;
+            color: var(--accent);
+            font-family: 'Fira Code', monospace;
+            background: rgba(37, 99, 235, 0.05);
+            padding: 4px 12px;
+            border-radius: 6px;
+            display: inline-block;
+        }
+
+        .portal-container {
+            display: flex;
+            align-items: center;
+            gap: 0;
+            width: 100%;
+            max-width: 1000px;
+            animation: fadeInUp 0.8s ease-out;
+            position: relative;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .portal-box {
+            background: white;
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            border-radius: 24px; /* Smoothly curved corners */
+            padding: 30px;
+            width: 320px;
+            aspect-ratio: 1 / 1; /* Maintains the square shape */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            transition: all 0.5s cubic-bezier(0.2, 1, 0.3, 1);
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        }
+
+        /* Coming Soon Box Styling */
+        .portal-box.coming-soon {
+            border-style: dashed;
+            border-width: 2px;
+            background: rgba(248, 250, 252, 0.4);
+            border-color: #cbd5e1;
+        }
+
+        .portal-box.coming-soon:hover {
+            background: white;
+            border-color: var(--accent);
+        }
+
+        .code-text {
+            font-family: 'Fira Code', 'Courier New', monospace;
+            font-size: 0.7rem;
+            color: #64748b;
+            margin-top: 15px;
+            background: #f8fafc;
+            padding: 4px 10px;
+            border-radius: 8px; /* Smoothly curved code blocks */
+            border: 1px solid #f1f5f9;
+            width: fit-content;
+            transition: all 0.5s cubic-bezier(0.2, 1, 0.3, 1);
+        }
+
+        .portal-connector {
+            flex: 0 0 60px;
+            height: 2px;
+            background: transparent;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1;
+            overflow: hidden; /* Stops the animation at the box borders */
+        }
+
+        /* Traveling Spark Effect */
+        .portal-connector::before {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent));
+            left: -40px;
+            filter: blur(1px);
+            animation: travelSpark 2.5s infinite ease-in-out;
+            opacity: 0;
+        }
+
+        @keyframes travelSpark {
+            0% { left: -40px; opacity: 0; width: 20px; }
+            15% { opacity: 1; width: 40px; }
+            85% { opacity: 1; width: 40px; }
+            100% { left: 100%; opacity: 0; width: 20px; }
+        }
+
+        /* Hover States */
+        .portal-container:hover .portal-connector::before {
+            animation-duration: 1.2s;
+            background: linear-gradient(90deg, transparent, var(--accent));
+            box-shadow: 0 0 15px var(--accent);
+        }
+
+        .portal-box:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            border-color: var(--accent);
+        }
+
+        .icon-wrapper {
+            width: 56px;
+            height: 56px;
+            background: var(--accent-light);
+            border-radius: 16px; /* Smoothly curved icons */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            color: var(--accent);
+            font-size: 1.4rem;
+            transition: all 0.5s cubic-bezier(0.2, 1, 0.3, 1);
+        }
+
+        .portal-box:hover .icon-wrapper {
+            transform: scale(1.05);
+        }
+
+        h2 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #0f172a;
+            letter-spacing: -0.02em;
+        }
+
+        p.description {
+            font-size: 0.85rem;
+            color: #64748b;
+            line-height: 1.4;
+            margin-bottom: 24px;
+        }
+
+        .portal-btn {
+            width: 100%;
+            padding: 10px;
+            border-radius: 12px; /* Smoothly curved buttons */
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.5s cubic-bezier(0.2, 1, 0.3, 1);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-resume {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-resume:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-portfolio {
+            background: white;
+            color: var(--accent);
+            border: 2px solid var(--accent);
+        }
+
+        .btn-portfolio:hover {
+            background: var(--accent-light);
+        }
+
+        @media (max-width: 1200px) {
+            .portal-container {
+                gap: 20px;
+            }
+            .portal-box {
+                width: 280px;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .portal-container {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 30px;
+                padding: 40px 20px;
+            }
+            .portal-connector {
+                display: none;
+            }
+            .portal-box {
+                width: 300px;
+                aspect-ratio: 1 / 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .portal-container {
+                flex-direction: column;
+                align-items: center;
+                gap: 30px;
+            }
+            .portal-connector {
+                display: none;
+            }
+            .portal-box {
+                width: 90%;
+                max-width: 320px;
+                aspect-ratio: 1 / 1;
+            }
+            h1 { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-background"></div>
+    <div class="page-info-tag">v1.2.0 // PORTAL_OS // STABLE</div>
+    
+    <div class="dev-stats-left">
+        // SYSTEM_STATUS<br>
+        CPU: 12% | RAM: 4.2GB<br>
+        UPTIME: 144:12:05
+    </div>
+
+    <div class="dev-stats-right">
+        // TERMINAL: bash<br>
+        $ npm run deploy<br>
+        > building site... 100%<br>
+        > status: ACTIVE_
+    </div>
+
+    <header>
+        <h1>Akshay Saitwal</h1>
+        <p class="subtitle">&lt;Developer | AI Enthusiast /&gt;</p>
+    </header>
+
+    <div class="portal-container">
+        <!-- Resume Box -->
+        <div class="portal-box">
+            <div class="icon-wrapper">
+                <i class="fas fa-file-code"></i>
+            </div>
+            <h2>Interactive Resume</h2>
+            <p class="description">Explore my professional journey through an IDE-themed interactive experience with live code syntax and AI integration.</p>
+            <a href="resume/index.html" class="portal-btn btn-resume">
+                <i class="fas fa-terminal"></i> Launch Resume
+            </a>
+        </div>
+
+        <!-- Connector -->
+        <div class="portal-connector"></div>
+
+        <!-- Portfolio Box -->
+        <div class="portal-box">
+            <div class="icon-wrapper">
+                <i class="fas fa-briefcase"></i>
+            </div>
+            <h2>Project Portfolio</h2>
+            <p class="description">View my full gallery of work, from web applications to AI experiments, featuring live demos and detailed case studies.</p>
+            <a href="https://akshay094.vercel.app/" target="_blank" class="portal-btn btn-portfolio">
+                <i class="fas fa-external-link-alt"></i> View Portfolio
+            </a>
+        </div>
+
+        <!-- Connector 2 -->
+        <div class="portal-connector"></div>
+
+        <!-- Coming Soon Box -->
+        <div class="portal-box coming-soon">
+            <div class="icon-wrapper" style="background: #f1f5f9; color: #94a3b8;">
+                <i class="fas fa-code-branch"></i>
+            </div>
+            <h2>Blog & Labs</h2>
+            <p class="description">Experimental features and technical write-ups are currently under development.</p>
+            <div class="code-text">
+                <i class="fas fa-terminal"></i> git checkout -b feature/blog
+            </div>
+            <div class="code-text" style="margin-top: 8px; color: var(--accent); background: var(--accent-light);">
+                Status: [STAGING]
+            </div>
+        </div>
+    </div>
+</body>
+</html>
